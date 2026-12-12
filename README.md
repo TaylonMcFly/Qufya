@@ -4,7 +4,20 @@
 
 > **Integration baseline:** This repository is a starting point prepared for merging with an existing system. It is not yet the fully integrated product. Review the runtime and connect the required services in the target system before treating the combined system as complete.
 
-> **Базовый вариант для интеграции:** этот репозиторий подготовлен как основа для объединения с уже существующей системой. Это ещё не полностью интегрированный продукт. Перед использованием объединённой системы проверьте её runtime и подключите необходимые службы.
+
+## Screenshots
+
+**Chat and project overview**
+
+![Qufya chat with a project conversation](screenshots/chat-and-project.png)
+
+**Workspace diff and terminal from an isolated integration exercise**
+
+![Qufya workspace showing a code change and terminal](screenshots/workspace-diff-terminal.png)
+
+**Appearance settings**
+
+![Qufya appearance settings](screenshots/appearance-settings.png)
 
 ## What is included
 
@@ -49,9 +62,3 @@ Start from `config.desktop.example.toml` and create a private `config.toml` for 
 | `broker/` | Scoped native broker and execution components |
 | `cli/` | Native command-line entry point |
 | `tests/` | C++ probes and Python smoke checks |
-
-## Русский
-
-Qufya — настольная среда на Qt для работы с AI-моделями и проектами. Репозиторий содержит базовый вариант для объединения с существующей системой. Оркестратор на Python находится в исходниках, однако Qt-only запуск сам его не поднимает. Для выполнения задач с инструментами нужны отдельный процесс оркестратора и рабочее IPC-соединение.
-
-Сборка использует CMake, C++23, Ninja и Qt 6. Для Windows подготовлен preset `win64-msvc`. Локальные конфигурации, ключи, пути к моделям и состояние приложения храните вне Git.
