@@ -219,7 +219,7 @@ const char* kViewTitles[6] = {
 
 MainWindow::MainWindow(config::ConfigSync& cfg, UiIpcClient& ipc, AnimationEngine& anim, QWidget* parent)
     : QMainWindow(parent), cfg_(cfg), ipc_(ipc), anim_(anim) {
-    setWindowTitle("AiDualOS Studio");
+    setWindowTitle("Qufya Studio");
     resize(1440, 900);
     setMinimumSize(640, 600);
     default_project_root_ = configured_workspace_root();
@@ -1211,7 +1211,7 @@ void MainWindow::check_alert_conditions(bool orch_ok) {
 #endif
     const QString python = application.exists(venv_python) || config.absoluteDir().exists(venv_python)
         ? QDir::toNativeSeparators(QStringLiteral("./") + venv_python) : QStringLiteral("python");
-    const QString command = tr("From the AiDualOS project directory, run:\n%1 -B -m orchestrator.main --config \"%2\"\nThen select Reconnect.")
+    const QString command = tr("From the Qufya project directory, run:\n%1 -B -m orchestrator.main --config \"%2\"\nThen select Reconnect.")
                                 .arg(python, config_path);
     alert_fix_btn_->setToolTip(command);
     alert_lbl_->setToolTip(command);
@@ -1265,7 +1265,7 @@ void MainWindow::load_threads() {
                 workspace_->restore_split_layout(layout.value("split").toObject());
             }
             const auto pending = o.value("pending_handoff").toObject();
-            const bool old_empty_workspace = thread.title == "AiDualOS Live Workspace" && turns.isEmpty() && pending.isEmpty();
+            const bool old_empty_workspace = thread.title == "Qufya Live Workspace" && turns.isEmpty() && pending.isEmpty();
             thread.draft = o.value("draft").toBool() || old_empty_workspace;
             if (thread.draft) thread.title = "New chat";
             if (handoff_operation_id_.isEmpty() && !pending.value("operation_id").toString().isEmpty() &&
@@ -1312,7 +1312,7 @@ QString MainWindow::visible_root(const QString& root) const {
     // Old local chats inherited the application's state directory.
     if ((!default_project_root_.isEmpty() || key != project_key(workspace_root_)) &&
         key != project_key(QCoreApplication::applicationDirPath()) &&
-        key != project_key(qEnvironmentVariable("LOCALAPPDATA") + "/AiDualOS/Desktop")) return root;
+        key != project_key(qEnvironmentVariable("LOCALAPPDATA") + "/Qufya/Desktop")) return root;
     for (const auto& p : project_profiles(cfg_.snapshot()))
         if (project_key(p.root) == key) return root;
     return {};
@@ -1389,7 +1389,7 @@ void MainWindow::delete_sessions(QSet<QString> ids, QSet<QString> roots) {
     };
     if (ids.isEmpty() && roots.isEmpty()) return;
     if (QMessageBox::warning(this, tr("Confirm deletion"),
-            tr("Delete the selection from AiDualOS?\n\nSelected chats  %1\nProject entries  %2\n\n"
+            tr("Delete the selection from Qufya?\n\nSelected chats  %1\nProject entries  %2\n\n"
                "This cannot be undone. Project files and separate CLI records will be kept.").arg(ids.size()).arg(roots.size()),
             QMessageBox::Yes | QMessageBox::Cancel, QMessageBox::Cancel) != QMessageBox::Yes) return;
     for (const auto& t : threads_) {

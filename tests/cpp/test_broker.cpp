@@ -32,11 +32,11 @@ AIDU_TEST(broker_scope_token_replay_and_deny_path) {
     broker::ScopeVerifier::sign_token(tok, sec);
 
     // Valid token succeeds
-    auto r1 = v.verify(tok, "fs.write", "D:/AI/projects/AiDualOS/var/out.txt", 20000);
+    auto r1 = v.verify(tok, "fs.write", "D:/AI/projects/Qufya/var/out.txt", 20000);
     AIDU_ASSERT(r1.ok);
 
     // Replay with identical token_id + nonce is rejected
-    auto r_replay = v.verify(tok, "fs.write", "D:/AI/projects/AiDualOS/var/out.txt", 20001);
+    auto r_replay = v.verify(tok, "fs.write", "D:/AI/projects/Qufya/var/out.txt", 20001);
     AIDU_ASSERT(!r_replay.ok);
 
     // Deny-path blocked even with fresh nonce
@@ -49,7 +49,7 @@ AIDU_TEST(broker_scope_token_replay_and_deny_path) {
     v.revoke_all_before(15000);
     tok.nonce = 3;
     broker::ScopeVerifier::sign_token(tok, sec);
-    auto r_revoked = v.verify(tok, "fs.write", "D:/AI/projects/AiDualOS/var/out.txt", 20003);
+    auto r_revoked = v.verify(tok, "fs.write", "D:/AI/projects/Qufya/var/out.txt", 20003);
     AIDU_ASSERT(!r_revoked.ok);
 }
 

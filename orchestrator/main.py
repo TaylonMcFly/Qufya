@@ -1,4 +1,4 @@
-"""AiDualOS project coding service over the existing desktop and CLI IPC protocol."""
+"""Qufya project coding service over the existing desktop and CLI IPC protocol."""
 
 from __future__ import annotations
 
@@ -444,7 +444,7 @@ def main() -> None:
     except KeyboardInterrupt:
         return
     except (OSError, ValueError, KeyError, RuntimeError) as error:
-        parser.exit(1, f"AiDualOS orchestrator: {error}\n")
+        parser.exit(1, f"Qufya orchestrator: {error}\n")
 
 
 if __name__ == "__main__":

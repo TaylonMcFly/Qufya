@@ -33,7 +33,7 @@ ProjectMcp::ProjectMcp(QObject* parent) : QObject(parent) {
     connect(&process_, &QProcess::readyReadStandardOutput, this, [this] { receive(); });
     connect(&process_, &QProcess::started, this, [this] {
         send("initialize", {{"protocolVersion", "2025-11-25"}, {"capabilities", QJsonObject{}},
-                            {"clientInfo", QJsonObject{{"name", "AiDualOS"}, {"version", "1.0"}}}}, 1);
+                            {"clientInfo", QJsonObject{{"name", "Qufya"}, {"version", "1.0"}}}}, 1);
     });
     connect(&process_, &QProcess::errorOccurred, this, [this](QProcess::ProcessError e) {
         if (e == QProcess::FailedToStart) finish({}, tr("Could not start the MCP server."));
@@ -72,7 +72,7 @@ void ProjectMcp::run(QString root, QString tool, Result callback) {
 #else
     const auto python = base + "/.venv/bin/python";
 #endif
-    if (!QFileInfo(python).isExecutable()) return finish({}, tr("The AiDualOS Python environment is missing."));
+    if (!QFileInfo(python).isExecutable()) return finish({}, tr("The Qufya Python environment is missing."));
     QProcessEnvironment env;
     for (const auto* key : {"PATH","SystemRoot","WINDIR","TEMP","TMP","TMPDIR","USERPROFILE","HOME",
                             "LOCALAPPDATA","APPDATA","SystemDrive","COMSPEC","LANG","LC_ALL","PATHEXT"})

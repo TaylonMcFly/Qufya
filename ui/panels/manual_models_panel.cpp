@@ -425,7 +425,7 @@ void ManualModelsPanel::edit(bool adding) {
             const bool known = persist ? managed_key(previous.key_variable) && !api_key(previous.key_variable).isEmpty()
                                        : session_keys_.contains(session_id(previous));
             session->setPlaceholderText(known ? tr("Leave blank to keep the current key") :
-                                       persist ? tr("Enter your API key once") : tr("Key is cleared when AiDualOS closes"));
+                                       persist ? tr("Enter your API key once") : tr("Key is cleared when Qufya closes"));
         };
         connect(authentication, &QComboBox::currentIndexChanged, &dialog, show_method);
         show_method();
@@ -546,7 +546,7 @@ QString ManualModelsPanel::chat_blocker(const QString& id) const {
     if (p.session_key && !session_keys_.contains(session_id(p)))
         return tr("Open Settings → Models → API providers → Edit and enter your API key for this session.");
     if (!p.session_key && !p.key_variable.isEmpty() && api_key(p.key_variable).isEmpty())
-        return tr("Set %1 before opening AiDualOS.").arg(p.key_variable);
+        return tr("Set %1 before opening Qufya.").arg(p.key_variable);
     return {};
 }
 

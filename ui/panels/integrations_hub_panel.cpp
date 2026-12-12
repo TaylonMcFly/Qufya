@@ -100,7 +100,7 @@ IntegrationsHubPanel::IntegrationsHubPanel(config::ConfigSync& cfg, UiIpcClient&
     auto* tts_row = new QHBoxLayout();
     tts_lang_ = new QComboBox(vcard);
     tts_lang_->addItems({"en", "ru"});
-    tts_input_ = new QLineEdit("AiDualOS CPU voice synthesis operational.", vcard);
+    tts_input_ = new QLineEdit("Qufya CPU voice synthesis operational.", vcard);
     tts_row->addWidget(tts_lang_);
     tts_row->addWidget(tts_input_, 1);
     vl->addLayout(tts_row);

@@ -327,7 +327,7 @@ int run_broker_loop(const std::filesystem::path& config_path, bool is_windows_se
 #ifdef _WIN32
 void WINAPI broker_service_main(DWORD, LPWSTR*) {
     g_svc_status_handle = RegisterServiceCtrlHandlerExW(
-        L"AiDualOSBroker", broker_service_ctrl_handler, nullptr);
+        L"QufyaBroker", broker_service_ctrl_handler, nullptr);
     if (!g_svc_status_handle) return;
     set_service_state(SERVICE_START_PENDING, NO_ERROR, 3000);
     int rc = run_broker_loop(g_service_config_path, true);
@@ -357,7 +357,7 @@ int main(int argc, char** argv) {
 #ifdef _WIN32
     if (run_as_service) {
         g_service_config_path = config_path;
-        wchar_t svc_name[] = L"AiDualOSBroker";
+        wchar_t svc_name[] = L"QufyaBroker";
         SERVICE_TABLE_ENTRYW table[] = {
             {svc_name, broker_service_main},
             {nullptr, nullptr}

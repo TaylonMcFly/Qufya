@@ -94,7 +94,7 @@ reduced_motion = false
     std::string err;
     AIDU_ASSERT(desktop.load_desktop(err));
     AIDU_ASSERT(desktop.path() == ini && read(root / "config.toml.pre-ini.bak") == initial);
-    AIDU_ASSERT(read(ini).starts_with("; AiDualOS") && read(ini).find("[ui.gguf.windows.profiles/2]") != std::string::npos);
+    AIDU_ASSERT(read(ini).starts_with("; Qufya") && read(ini).find("[ui.gguf.windows.profiles/2]") != std::string::npos);
     unsigned notified = 0;
     desktop.on_saved([&](const auto&, const auto& hash, uint64_t rev) {
         AIDU_ASSERT(desktop.current_sha256() == hash && desktop.current_rev() == rev);

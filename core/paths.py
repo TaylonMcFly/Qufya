@@ -1,4 +1,4 @@
-"""Compatibility facade for the shared path rules used by AiDualOS."""
+"""Compatibility facade for the shared path rules used by Qufya."""
 from pathlib import Path
 
 from engine.cross_os import CrossOS

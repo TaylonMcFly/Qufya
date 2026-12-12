@@ -877,7 +877,7 @@ static int probe(const QStringList& args) {
         REQUIRE(QFile::copy(args[1], path));
         QFile file(path);
         REQUIRE(file.open(QFile::ReadWrite));
-        const auto raw = file.readAll().replace("aidualos-desktop-example",
+        const auto raw = file.readAll().replace("qufya-desktop-example",
             QByteArray("settings-probe-") + QByteArray::number(QCoreApplication::applicationPid()));
         REQUIRE(file.resize(0) && file.seek(0) && file.write(raw) == raw.size());
     } else {

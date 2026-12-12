@@ -40,7 +40,7 @@ int main(int argc, char** argv) {
 
     // Default 0-VRAM raster startup unless user opts into RHI telemetry graphs
     QApplication app(argc, argv);
-    app.setApplicationName("AiDualOS Studio");
+    app.setApplicationName("Qufya Studio");
 
     QCommandLineParser parser;
     parser.addHelpOption();
@@ -75,7 +75,7 @@ int main(int argc, char** argv) {
     if (!cfg.load_desktop(err)) {
         qWarning("config load failed: %s", err.c_str());
         if (app.platformName() != "offscreen")
-            QMessageBox::critical(nullptr, "AiDualOS settings",
+            QMessageBox::critical(nullptr, "Qufya settings",
                 QString::fromStdString(err) + "\n" + QString::fromStdU16String(cfg.path().u16string()) +
                 "\nCheck your settings. If present, settings.ini.bak contains the previous version.");
         return 1;
@@ -285,7 +285,7 @@ int main(int argc, char** argv) {
         ipc.ping_services();
         ipc.fetch_model_catalog();
         init_loop.exec();
-        win.workspace()->clear_for_new_thread("AiDualOS 2.0 Architecture Audit");
+        win.workspace()->clear_for_new_thread("Qufya 2.0 Architecture Audit");
         pump(300);
 
         // State 01: Primary Workspace (Idle & Active Project)
@@ -302,8 +302,8 @@ int main(int argc, char** argv) {
                              if (is_final) chat_loop.quit();
                          });
         QTimer::singleShot(18000, &chat_loop, &QEventLoop::quit);
-        win.workspace()->append_turn("user", "you", "Summarize AiDualOS 2.0 readiness in 2 short bullets.");
-        ipc.send_chat("Summarize AiDualOS 2.0 readiness in 2 short bullets.", "high");
+        win.workspace()->append_turn("user", "you", "Summarize Qufya 2.0 readiness in 2 short bullets.");
+        ipc.send_chat("Summarize Qufya 2.0 readiness in 2 short bullets.", "high");
         chat_loop.exec();
         grab_pair("02", noop);
 

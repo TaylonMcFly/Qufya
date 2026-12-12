@@ -16,7 +16,7 @@ from typing import Any, Dict, List, Optional
 
 from core.paths import DualPath
 
-logger = logging.getLogger("aidualos.task_manager")
+logger = logging.getLogger("qufya.task_manager")
 
 
 class TaskManager:

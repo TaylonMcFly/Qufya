@@ -40,7 +40,7 @@ uint64_t now_ms() {
 }
 
 void print_usage() {
-    std::cout << "aidu - AiDualOS Native CLI (settings.ini, legacy config.toml)\n"
+    std::cout << "aidu - Qufya Native CLI (settings.ini, legacy config.toml)\n"
               << "Usage:\n"
               << "  aidu [--config PATH] config get <dotted.key>\n"
               << "  aidu [--config PATH] config set <dotted.key> <value>\n"
@@ -604,7 +604,7 @@ int run_cli(int argc, char** argv) {
         } else {
             response = ipc_action_json(ep, "thread_list", "{\"project_root\":" + json_escape(path_text(cwd)) + "}");
         }
-        if (!response) { std::cerr << "Cannot reach the canonical AiDualOS orchestrator.\n"; return 2; }
+        if (!response) { std::cerr << "Cannot reach the canonical Qufya orchestrator.\n"; return 2; }
         std::cout << *response << "\n";
         return 0;
     }
@@ -658,7 +658,7 @@ int run_cli(int argc, char** argv) {
             std::cerr << "Usage: aidu tasks [list|show ID|cancel ID] [--cwd PATH]\n";
             return 2;
         }
-        if (!response) { std::cerr << (service_error.empty() ? "Cannot reach the canonical AiDualOS orchestrator." : service_error) << "\n"; return 2; }
+        if (!response) { std::cerr << (service_error.empty() ? "Cannot reach the canonical Qufya orchestrator." : service_error) << "\n"; return 2; }
         std::cout << *response << "\n";
         return 0;
     }
@@ -696,7 +696,7 @@ int run_cli(int argc, char** argv) {
         std::string service_error;
         const auto response = ipc_action_json(resolve_ipc_endpoint(cfg.snapshot(), "orchestrator"),
                                               transcribe ? "voice_transcribe" : "voice_speak_reply", body + "}", &service_error);
-        if (!response) { std::cerr << (service_error.empty() ? "Cannot reach the AiDualOS runtime." : service_error) << "\n"; return 2; }
+        if (!response) { std::cerr << (service_error.empty() ? "Cannot reach the Qufya runtime." : service_error) << "\n"; return 2; }
         std::cout << *response << "\n";
         return 0;
     }
@@ -767,7 +767,7 @@ int run_cli(int argc, char** argv) {
         else if (transfer) action = "worktree_transfer_apply";
         else if (op == "transfer-preview") action = "worktree_transfer_preview";
         const auto response = ipc_action_json(endpoint, action, fields + "}", &service_error);
-        if (!response) { std::cerr << (service_error.empty() ? "Cannot reach the canonical AiDualOS orchestrator." : service_error) << "\n"; return 2; }
+        if (!response) { std::cerr << (service_error.empty() ? "Cannot reach the canonical Qufya orchestrator." : service_error) << "\n"; return 2; }
         std::cout << *response << "\n";
         return 0;
     }
@@ -830,7 +830,7 @@ int run_cli(int argc, char** argv) {
         }
         auto conn = aidu::ipc::connect_platform_client(ep, 1500);
         if (!conn) {
-            std::cerr << "Cannot connect to the AiDualOS orchestrator at " << ep
+            std::cerr << "Cannot connect to the Qufya orchestrator at " << ep
                       << ". Start it with:\n  python -m orchestrator.main --config \""
                       << path_text(std::filesystem::absolute(config_path)) << "\"\n";
             return 2;

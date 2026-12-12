@@ -11,7 +11,7 @@ from typing import Any, Callable, Dict, List, Optional
 
 from core.paths import DualPath
 
-logger = logging.getLogger("aidualos.registry")
+logger = logging.getLogger("qufya.registry")
 
 
 class ToolRegistry:

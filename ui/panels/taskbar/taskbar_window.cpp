@@ -9,7 +9,7 @@ namespace aidu::ui {
 
 TaskbarWindow::TaskbarWindow(config::ConfigSync& cfg, UiIpcClient& ipc, QWidget* parent)
     : QWidget(parent) {
-    setWindowTitle("AiDualOS Taskbar & Process Governor");
+    setWindowTitle("Qufya Taskbar & Process Governor");
     auto* root = new QVBoxLayout(this);
     root->setContentsMargins(16, 12, 16, 12);
     root->setSpacing(10);
@@ -43,7 +43,7 @@ TaskbarWindow::TaskbarWindow(config::ConfigSync& cfg, UiIpcClient& ipc, QWidget*
     row2->setSpacing(8);
     ram_pill_ = new QLabel("Host RAM: --", top);
     ram_pill_->setObjectName("PillCyan");
-    vram_pill_ = new QLabel("AiDualOS VRAM: 0 MB", top);
+    vram_pill_ = new QLabel("Qufya VRAM: 0 MB", top);
     vram_pill_->setObjectName("PillOk");
     row2->addWidget(ram_pill_);
     row2->addWidget(vram_pill_);
@@ -103,9 +103,9 @@ void TaskbarWindow::update_telemetry_strip() {
     auto gpu = telemetry::query_gpu_readonly();
     ram_pill_->setText(QString("RAM %1 / %2 MB").arg(mem.used_ram_mb).arg(mem.total_ram_mb));
     if (gpu.available) {
-        vram_pill_->setText(QString("Host GPU %1/%2 MB · AiDualOS 0 MB").arg(gpu.used_vram_mb).arg(gpu.total_vram_mb));
+        vram_pill_->setText(QString("Host GPU %1/%2 MB · Qufya 0 MB").arg(gpu.used_vram_mb).arg(gpu.total_vram_mb));
     } else {
-        vram_pill_->setText("AiDualOS VRAM 0 MB");
+        vram_pill_->setText("Qufya VRAM 0 MB");
     }
     count_pill_->setText(QString("Eco %1 · Host %2").arg(eco_->row_count()).arg(host_->row_count()));
 }

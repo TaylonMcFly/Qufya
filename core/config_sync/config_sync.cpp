@@ -304,7 +304,7 @@ bool ConfigSync::save_atomic(const TomlTable& updated, std::string& err_out) {
     if (ini && !sha256_.empty()) {
         std::string previous;
         if (!read_file_text(path_, previous) || checksum(previous) != sha256_) {
-            err_out = "Settings changed outside AiDualOS. Reopen the application before saving.";
+            err_out = "Settings changed outside Qufya. Reopen the application before saving.";
             return false;
         }
         if (new_sha == sha256_) return true;

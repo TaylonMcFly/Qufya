@@ -57,7 +57,7 @@ AIDU_TEST(xchacha20_poly1305_roundtrip_and_tamper) {
     AIDU_ASSERT(random_bytes(key));
     AIDU_ASSERT(random_bytes(nonce));
 
-    std::string msg = "AiDualOS zero-trust relay payload";
+    std::string msg = "Qufya zero-trust relay payload";
     std::string aad = "task-123";
     auto ct = xchacha20_poly1305_encrypt(
         key, nonce,

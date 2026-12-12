@@ -5,12 +5,12 @@ schema_version = 1
 environment = "test"
 
 [paths.windows]
-ipc_broker = '\\.\pipe\aidualos-desktop-example-broker'
-ipc_orchestrator = '\\.\pipe\aidualos-desktop-example-orchestrator'
+ipc_broker = '\\.\pipe\qufya-desktop-example-broker'
+ipc_orchestrator = '\\.\pipe\qufya-desktop-example-orchestrator'
 
 [paths.linux]
-ipc_broker = "/tmp/aidualos-desktop-example-broker.sock"
-ipc_orchestrator = "/tmp/aidualos-desktop-example-orchestrator.sock"
+ipc_broker = "/tmp/qufya-desktop-example-broker.sock"
+ipc_orchestrator = "/tmp/qufya-desktop-example-orchestrator.sock"
 
 [services.gemini]
 [models]

@@ -64,7 +64,7 @@ class TaskCheckpointStore:
                 fcntl.flock(self._owner_file.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
         except OSError as error:
             self._owner_file.close()
-            raise RuntimeError(f'Another AiDualOS runtime owns the task store: {self.db_path}') from error
+            raise RuntimeError(f'Another Qufya runtime owns the task store: {self.db_path}') from error
         try:
             self._initialize()
         except BaseException:

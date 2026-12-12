@@ -21,7 +21,7 @@ from typing import Any, Dict, Optional
 
 from core.paths import DualPath
 
-logger = logging.getLogger("aidualos.boot_manager")
+logger = logging.getLogger("qufya.boot_manager")
 
 
 class BootManager:

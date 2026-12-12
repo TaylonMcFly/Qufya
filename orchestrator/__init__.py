@@ -1,1 +1,1 @@
-"""AiDualOS project coding runtime."""
+"""Qufya project coding runtime."""

@@ -504,7 +504,7 @@ TomlParseResult parse_toml(std::string_view text) {
 // the stable identity of a model is its id, independent of its position.
 std::string serialize_ini(const TomlTable& root) {
     std::ostringstream out;
-    out << "; AiDualOS settings v1. Edit with the app closed. Use single quotes for Windows paths.\n[General]\n";
+    out << "; Qufya settings v1. Edit with the app closed. Use single quotes for Windows paths.\n[General]\n";
     emit_table(root, "", out, true);
     return out.str();
 }
