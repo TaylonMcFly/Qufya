@@ -1,0 +1,35 @@
+# Build output
+/build/
+/cmake-build-*/
+/CMakeUserPresets.json
+
+# Local runtime state and configuration
+/var/
+/.venv/
+/config.toml
+/config.toml.*.bak
+/settings.ini
+/settings.ini.*
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Windows build and deployment artifacts
+*.exe
+*.dll
+*.pdb
+*.ilk
+*.obj
+*.lib
+*.exp
+
+# IDE and OS files
+.vs/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+/tests/evidence/
+/CODEX_HANDOFF.md
+/ENGINEERING_STATE.md

@@ -1,0 +1,44 @@
+{
+  "version": 6,
+  "configurePresets": [
+    {
+      "name": "win64-msvc",
+      "displayName": "Windows 11 x64 (MSVC + Ninja + Qt 6.8.3)",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/win64-msvc",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "AIDU_BUILD_UI": "ON",
+        "AIDU_BUILD_TESTS": "ON"
+      }
+    },
+    {
+      "name": "linux-arch-gcc",
+      "displayName": "EndeavourOS Arch Linux (GCC + Ninja)",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/linux-arch",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_CXX_COMPILER": "g++",
+        "AIDU_BUILD_UI": "ON",
+        "AIDU_BUILD_TESTS": "ON"
+      }
+    }
+  ],
+  "buildPresets": [
+    { "name": "win64-msvc", "configurePreset": "win64-msvc" },
+    { "name": "linux-arch-gcc", "configurePreset": "linux-arch-gcc" }
+  ],
+  "testPresets": [
+    {
+      "name": "win64-msvc",
+      "configurePreset": "win64-msvc",
+      "output": { "outputOnFailure": true }
+    },
+    {
+      "name": "linux-arch-gcc",
+      "configurePreset": "linux-arch-gcc",
+      "output": { "outputOnFailure": true }
+    }
+  ]
+}

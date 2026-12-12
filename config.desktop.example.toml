@@ -1,0 +1,29 @@
+# Empty desktop profile for reviewing Qt before connecting a runtime.
+# Copy this file into a private workspace folder. Qt stores local UI state beside it.
+
+schema_version = 1
+environment = "test"
+
+[paths.windows]
+ipc_broker = '\\.\pipe\aidualos-desktop-example-broker'
+ipc_orchestrator = '\\.\pipe\aidualos-desktop-example-orchestrator'
+
+[paths.linux]
+ipc_broker = "/tmp/aidualos-desktop-example-broker.sock"
+ipc_orchestrator = "/tmp/aidualos-desktop-example-orchestrator.sock"
+
+[services.gemini]
+[models]
+[routing.roles]
+[routing.sub_models.api]
+[routing.sub_models.local]
+[routing.effort]
+[routing.single_model_override]
+[runners.global]
+[memory_governance.budgets]
+[security.broker]
+[mcp.servers]
+[relay]
+[media_acquisition]
+[virtualbox]
+[ui.appearance]
