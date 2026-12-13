@@ -46,6 +46,12 @@ cmake --build --preset win64-msvc
 ctest --preset win64-msvc
 ```
 
+## Windows build
+
+A prebuilt Windows x64 package is available from [GitHub Releases](https://github.com/TaylonMcFly/Qufya/releases/latest). It is built from this GitHub repository. See [Windows setup and build guidance](WINDOWS.md) for installation, configuration, and source-build steps.
+
+Linux support is in progress; **Linux tests are coming soon.**
+
 For a native CLI and broker build without the Qt interface, use `cmake -S . -B build/no-ui -DAIDU_BUILD_UI=OFF` followed by `cmake --build build/no-ui`.
 
 ## Local configuration
