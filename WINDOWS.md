@@ -7,6 +7,8 @@
 3. Copy `config.desktop.example.toml` to `config.toml` in the extracted folder. The first launch creates the portable `settings.ini` from this legacy TOML profile and keeps a backup. The example contains placeholder IPC endpoints.
 4. Start `Qufya.exe`. Add your own model or provider in **Settings → Models**; the package includes no model weights or credentials.
 
+The archive includes Microsoft's Visual C++ redistributable installer. Run `vc_redist.x64.exe` if Windows reports a missing Visual C++ runtime, then restart Qufya.
+
 The desktop app can be used for model chat without the Python orchestrator. Project tasks that use tools need a separately running orchestrator and a working IPC configuration. The packaged Qt app does not start that service by itself. The repository contains the orchestrator source; its Python modules use the Python standard library (Python 3.11 or newer). Set real local IPC endpoints in the profile before connecting. Before the first app launch, edit `config.toml`; afterward, close Qufya and edit the active `settings.ini`. From the repository checkout, start the service and point it at the profile beside the installed app:
 
 ```powershell
